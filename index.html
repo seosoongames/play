@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>펫 스나이퍼</title>
+  <link rel="icon" href="data:," />
+  <style>html,body{background:#0b0709;height:100%;margin:0}#game{justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#game canvas{aspect-ratio:16/9;max-width:100%;max-height:100%}html:fullscreen #game canvas{width:min(100vw,177.778vh)!important;height:min(100vh,56.25vw)!important}#loading{color:#f3d9a4;z-index:2;pointer-events:none;flex-direction:column;justify-content:center;align-items:center;gap:14px;font:600 20px system-ui,sans-serif;display:flex;position:fixed;inset:0}#loading i{border:5px solid #3a2a20;border-top-color:#f3c35a;border-radius:50%;width:46px;height:46px;animation:.9s linear infinite spin}@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <script type="module" crossorigin src="./assets/index-Bog0-yrq.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/pixi-Czne-cVz.js">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="loading"><i></i><span>목장 불러오는 중…</span></div>
+  <script>
+    // before the game's script runs: the language it will use (?lang=, else the saved choice, else the browser's — src/i18n detect)
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      var ok = function (v) { return v === "ko" || v === "en" || v === "zh" || v === "zht"; };
+      var lang = ok(q) ? q : localStorage.getItem("petsniper.lang");
+      if (!ok(lang)) {
+        lang = "ko";
+        var t = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+        if (t === "zh" || t.indexOf("zh-") === 0) lang = /^zh-(hant|tw|hk|mo)\b/.test(t) ? "zht" : "zh";
+      }
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Pet Sniper";
+        document.querySelector("#loading span").textContent = "Loading the ranch…";
+      } else if (lang === "zh") {
+        document.documentElement.lang = "zh-Hans";
+        document.title = "宠物狙击手";
+        document.querySelector("#loading span").textContent = "牧场加载中…";
+      } else if (lang === "zht") {
+        document.documentElement.lang = "zh-Hant";
+        document.title = "寵物狙擊手";
+        document.querySelector("#loading span").textContent = "牧場載入中…";
+      }
+    } catch (e) { /* no storage: Korean */ }
+  </script>
+</body>
+</html>
